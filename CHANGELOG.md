@@ -1,6 +1,6 @@
 # ts2workflows changelog
 
-## unreleased
+## Version 0.17.0 - 2026-12-10
 
 Breaking changes:
 
@@ -9,6 +9,7 @@ Breaking changes:
 Fixes:
 
 - Accept readonly arguments where mutability is not required in workflowslib
+- Updated the typescript-estree parser and other dependencies
 
 ## Version 0.16.0 - 2026-08-16
 
