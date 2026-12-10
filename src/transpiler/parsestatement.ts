@@ -414,6 +414,24 @@ function extractDefaultAssignmentsFromDestructuringPattern(
           value: listEx([]),
         },
       ]
+
+    case AST_NODE_TYPES.TSAsExpression:
+    case AST_NODE_TYPES.TSNonNullExpression:
+    case AST_NODE_TYPES.TSSatisfiesExpression:
+    case AST_NODE_TYPES.TSTypeAssertion:
+      if (
+        pat.expression.type === AST_NODE_TYPES.ArrayPattern ||
+        pat.expression.type === AST_NODE_TYPES.Identifier ||
+        pat.expression.type === AST_NODE_TYPES.MemberExpression ||
+        pat.expression.type === AST_NODE_TYPES.ObjectPattern
+      ) {
+        return extractDefaultAssignmentsFromDestructuringPattern(pat.expression)
+      } else {
+        throw new WorkflowSyntaxError(
+          'Unexpected expression in destructuring pattern',
+          pat.expression.loc,
+        )
+      }
   }
 }
 

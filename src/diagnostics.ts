@@ -1,23 +1,18 @@
-import {
-  SourceCodeLocation,
-  WorkflowSyntaxError,
-  WorkflowSyntaxErrorWithText,
-} from './errors.js'
+import { SourceCodeLocation } from './errors.js'
 
-export function prettifySyntaxError(exception: WorkflowSyntaxError): string {
-  const filename =
-    exception instanceof WorkflowSyntaxErrorWithText
-      ? exception.filename
-      : '???'
-  const errorLineText =
-    exception instanceof WorkflowSyntaxErrorWithText
-      ? exception.errorLine
-      : undefined
-
-  return (
-    `${errorLocator(filename, exception.location, errorLineText)}\n` +
-    exception.message
+export function prettifySyntaxError(exception: {
+  message: string
+  location: SourceCodeLocation
+  fileName?: string
+  errorLine?: string
+}): string {
+  const locatorText = errorLocator(
+    exception.fileName ?? '???',
+    exception.location,
+    exception.errorLine,
   )
+
+  return `${locatorText}\n${exception.message}`
 }
 
 function errorLocator(

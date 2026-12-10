@@ -120,13 +120,6 @@ export function convertObjectExpression(
           )
         }
 
-        if (
-          value.type === AST_NODE_TYPES.AssignmentPattern ||
-          value.type === AST_NODE_TYPES.TSEmptyBodyFunctionExpression
-        ) {
-          throw new WorkflowSyntaxError('Value not supported', value.loc)
-        }
-
         return [keyPrimitive, convertExpression(value)]
       }),
     ),

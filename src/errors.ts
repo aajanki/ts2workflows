@@ -20,7 +20,7 @@ export class WorkflowSyntaxErrorWithText extends WorkflowSyntaxError {
   public constructor(
     message: string,
     public readonly location: SourceCodeLocation,
-    public readonly filename: string,
+    public readonly fileName: string,
     public readonly errorLine: string,
   ) {
     super(message, location)
